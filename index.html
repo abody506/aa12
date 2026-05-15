@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الساعد الذكي – الكلية التطبيقية | جامعة القصيم</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logos">
+        <img src="assets/qu-logo.png" alt="شعار جامعة القصيم" class="logo" onerror="this.style.display='none'" />
+        <div class="header-divider"></div>
+        <img src="assets/college-logo.png" alt="شعار الكلية التطبيقية" class="logo" onerror="this.style.display='none'" />
+      </div>
+      <div class="header-text">
+        <span class="header-univ">جامعة القصيم</span>
+        <span class="header-college">الكلية التطبيقية</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="bot-avatar-wrap">
+        <div class="bot-avatar">
+          <div class="avatar-ring ring-1"></div>
+          <div class="avatar-ring ring-2"></div>
+          <div class="avatar-core">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="38" fill="url(#grad1)" />
+              <rect x="22" y="28" width="36" height="28" rx="8" fill="white" opacity="0.95"/>
+              <circle cx="32" cy="40" r="5" fill="#1a3a6b"/>
+              <circle cx="48" cy="40" r="5" fill="#1a3a6b"/>
+              <circle cx="33.5" cy="38.5" r="1.5" fill="white"/>
+              <circle cx="49.5" cy="38.5" r="1.5" fill="white"/>
+              <rect x="34" y="48" width="12" height="3" rx="1.5" fill="#1a3a6b" opacity="0.5"/>
+              <rect x="36" y="20" width="8" height="10" rx="4" fill="white" opacity="0.9"/>
+              <circle cx="40" cy="19" r="2.5" fill="#f0c040"/>
+              <rect x="16" y="34" width="6" height="10" rx="3" fill="white" opacity="0.8"/>
+              <rect x="58" y="34" width="6" height="10" rx="3" fill="white" opacity="0.8"/>
+              <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1a3a6b"/>
+                  <stop offset="100%" stop-color="#0d6e8a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <h1 class="hero-title">الساعد الذكي</h1>
+      <p class="hero-subtitle">مساعدك الأكاديمي الذكي على مدار الساعة</p>
+      <p class="hero-desc">اسألني بصوتك أو بالكتابة عن التخصصات، التدريب، الأنظمة، والمكافآت</p>
+    </div>
+  </section>
+
+  <!-- ===== CHAT CONTAINER ===== -->
+  <main class="chat-section">
+    <div class="chat-container" id="chatContainer">
+
+      <!-- Welcome message -->
+      <div class="message bot-message" id="welcomeMsg">
+        <div class="msg-avatar">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="url(#g2)"/><rect x="11" y="14" width="18" height="14" rx="4" fill="white" opacity="0.95"/><circle cx="16" cy="20" r="2.5" fill="#1a3a6b"/><circle cx="24" cy="20" r="2.5" fill="#1a3a6b"/><defs><linearGradient id="g2" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#1a3a6b"/><stop offset="100%" stop-color="#0d6e8a"/></linearGradient></defs></svg>
+        </div>
+        <div class="msg-bubble">
+          <p>أهلاً وسهلاً! 👋 أنا <strong>الساعد الذكي</strong> للكلية التطبيقية بجامعة القصيم.</p>
+          <p>يسعدني مساعدتك في كل ما يخص دراستك. اسألني بصوتك أو اكتب سؤالك!</p>
+          <div class="quick-btns">
+            <button class="quick-btn" onclick="sendQuick('وش تخصصات الكلية التطبيقية؟')">🎓 التخصصات</button>
+            <button class="quick-btn" onclick="sendQuick('كم مدة التدريب الميداني؟')">🏢 التدريب</button>
+            <button class="quick-btn" onclick="sendQuick('كم المكافأة الشهرية؟')">💰 المكافأة</button>
+            <button class="quick-btn" onclick="sendQuick('كيف أدخل على البلاك بورد؟')">💻 البلاك بورد</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages will be appended here -->
+      <div id="messagesArea"></div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator" id="typingIndicator" style="display:none;">
+        <div class="msg-avatar">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="url(#g3)"/><rect x="11" y="14" width="18" height="14" rx="4" fill="white" opacity="0.95"/><circle cx="16" cy="20" r="2.5" fill="#1a3a6b"/><circle cx="24" cy="20" r="2.5" fill="#1a3a6b"/><defs><linearGradient id="g3" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#1a3a6b"/><stop offset="100%" stop-color="#0d6e8a"/></linearGradient></defs></svg>
+        </div>
+        <div class="msg-bubble typing-bubble">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== INPUT AREA ===== -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <button class="mic-btn" id="micBtn" title="تحدث بصوتك" onclick="toggleVoice()">
+          <svg id="micIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <input
+          type="text"
+          id="userInput"
+          placeholder="اكتب سؤالك هنا أو اضغط على الميكروفون..."
+          autocomplete="off"
+          onkeydown="handleKey(event)"
+        />
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="إرسال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="voice-status" id="voiceStatus"></div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>الكلية التطبيقية &nbsp;|&nbsp; جامعة القصيم &nbsp;|&nbsp; الساعد الذكي &copy; 2025</p>
+  </footer>
+
+  <!-- ===== SETTINGS BUTTON (floating) ===== -->
+  <button class="settings-fab" id="settingsBtn" onclick="showSetupModal()" title="الإعدادات" style="display:none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+
+  <!-- ===== SETUP MODAL ===== -->
+  <div class="modal-overlay" id="setupModal" style="display:none;" onclick="if(event.target===this && document.getElementById('inp_openai').value) closeSetupModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <div>
+          <h2>إعداد الساعد الذكي</h2>
+          <p>أدخل مفاتيح API لتفعيل الذكاء الاصطناعي والصوت الحقيقي</p>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- OpenAI -->
+        <div class="field-group">
+          <label>
+            <span class="field-icon">🧠</span>
+            مفتاح OpenAI API
+            <span class="required">*</span>
+          </label>
+          <div class="field-hint">من <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a> ← API Keys</div>
+          <div class="input-field-wrap">
+            <input type="password" id="inp_openai" placeholder="sk-proj-..." autocomplete="off" />
+            <button class="toggle-vis" onclick="toggleVis('inp_openai')">👁</button>
+          </div>
+        </div>
+
+        <!-- ElevenLabs -->
+        <div class="field-group">
+          <label>
+            <span class="field-icon">🔊</span>
+            مفتاح ElevenLabs API
+            <span class="optional">(اختياري – للصوت الحقيقي)</span>
+          </label>
+          <div class="field-hint">من <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">elevenlabs.io</a> ← Settings ← API Keys</div>
+          <div class="input-field-wrap">
+            <input type="password" id="inp_eleven" placeholder="sk_..." autocomplete="off" />
+            <button class="toggle-vis" onclick="toggleVis('inp_eleven')">👁</button>
+          </div>
+        </div>
+
+        <!-- Voice ID -->
+        <div class="field-group">
+          <label>
+            <span class="field-icon">🎙️</span>
+            معرّف الصوت (Voice ID)
+          </label>
+          <div class="field-hint">اختر صوتاً عربياً من مكتبة ElevenLabs أو استخدم الافتراضي</div>
+          <select id="inp_voice" class="voice-select">
+            <option value="pNInz6obpgDQGcFmaJgB">Adam – صوت رجالي طبيعي (افتراضي)</option>
+            <option value="ErXwobaYiN019PkySvjV">Antoni – صوت رجالي دافئ</option>
+            <option value="VR6AewLTigWG4xSOukaG">Arnold – صوت رجالي قوي</option>
+            <option value="yoZ06aMxZJJ28mfd3POQ">Sam – صوت شبابي</option>
+            <option value="custom">معرّف مخصص...</option>
+          </select>
+          <input type="text" id="inp_voice_custom" placeholder="أدخل Voice ID المخصص" style="display:none;margin-top:8px" />
+        </div>
+
+        <div class="modal-note">
+          🔒 مفاتيحك تُحفظ محلياً في متصفحك فقط ولا تُرسل لأي خادم خارجي.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-save" onclick="saveSettings()">حفظ وتشغيل ✓</button>
+        <button class="btn-cancel" onclick="if(document.getElementById('inp_openai').value) closeSetupModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="knowledge.js"></script>
+  <script src="bot.js"></script>
+  <script>
+    // Toggle password visibility
+    function toggleVis(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    // Custom voice ID toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('inp_voice').addEventListener('change', function() {
+        const custom = document.getElementById('inp_voice_custom');
+        custom.style.display = this.value === 'custom' ? 'block' : 'none';
+      });
+    });
+    // Override saveSettings to handle custom voice
+    const _origSave = saveSettings;
+    saveSettings = function() {
+      const sel = document.getElementById('inp_voice');
+      if (sel.value === 'custom') {
+        const cv = document.getElementById('inp_voice_custom').value.trim();
+        if (cv) document.getElementById('inp_voice').value = cv;
+      }
+      _origSave();
+    };
+  </script>
+</body>
+</html>
